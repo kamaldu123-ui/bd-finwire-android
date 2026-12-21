@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b241e" />
+  <title>BD FinWire — Bangladesh Financial News</title>
+  <style>
+    :root {
+      --bg: #f4f5f2;
+      --surface: #ffffff;
+      --surface-alt: #eef1ec;
+      --border: #dde2da;
+      --text: #111b17;
+      --text-muted: #52635b;
+      --accent: #0c6b4e;
+      --accent-soft: #e2f3ec;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --header-bg: #0b241e;
+      --header-text: #f8faf9;
+      --ticker-bg: #061713;
+      --shadow: 0 2px 10px rgba(11, 36, 30, 0.06);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    body.dark {
+      --bg: #0b1110;
+      --surface: #131c1a;
+      --surface-alt: #1a2623;
+      --border: #243430;
+      --text: #edf3f0;
+      --text-muted: #93a89f;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.15);
+      --header-bg: #071310;
+      --header-text: #f0fdf4;
+      --ticker-bg: #040b09;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding-top: max(var(--safe-top), 8px);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+    }
+    body.native-android .top-bar {
+      padding-top: max(var(--safe-top), 28px);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0c6b4e, #064e3b);
+      border: 1.5px solid #d4a853;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #fff;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .brand-badge::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #9dc5b6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+    .icon-btn.primary {
+      background: #10b981;
+      border-color: #10b981;
+      color: #04221a;
+      font-weight: 700;
+    }
+    .spin {
+      display: inline-block;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .ticker-wrap {
+      background: var(--ticker-bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 30px;
+      font-size: 12px;
+    }
+    .ticker-label {
+      background: #b91c1c;
+      color: #fff;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.7px;
+      padding: 0 10px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 42s linear infinite;
+      color: #d1fae5;
+      padding-left: 16px;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item {
+      margin-right: 36px;
+      cursor: pointer;
+    }
+    .ticker-item span {
+      color: #f59e0b;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .controls-panel {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .search-input {
+      flex: 1;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sync-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .sync-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sync-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-select {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: none;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .view-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 14px;
+      background: var(--bg);
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-chip {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .tab-chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .tab-count {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+    .tab-chip.active .tab-count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    .watchlist-banner {
+      margin: 0 14px 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--gold);
+    }
+    .watchlist-banner button {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .feed-container {
+      padding: 0 14px calc(28px + var(--safe-bottom));
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .feed-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .feed-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.12s ease;
+    }
+    .news-card:active { transform: scale(0.99); }
+    .news-card.watchlist-hit {
+      border-left: 4px solid var(--gold);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .badge-sector { background: var(--accent-soft); color: var(--accent); }
+    .badge-bull { background: rgba(16, 185, 129, 0.15); color: #059669; }
+    .badge-risk { background: var(--red-soft); color: var(--red); }
+    .badge-policy { background: var(--blue-soft); color: var(--blue); }
+    .badge-watch { background: var(--gold-soft); color: var(--gold); }
+
+    .card-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .card-summary {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .source-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .text-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    .feed-wire {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .wire-row {
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .wire-row:last-child { border-bottom: none; }
+    .wire-row.watchlist-hit { border-left: 4px solid var(--gold); }
+    .wire-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .wire-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .status-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text-muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 18px 18px calc(22px + var(--safe-bottom));
+      box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.3);
+    }
+    @media (min-width: 680px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+      .modal-sheet { border-radius: 16px; }
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin: 8px 0 10px;
+    }
+    .modal-body {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .action-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .action-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .ai-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      display: none;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .kw-chip {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kw-chip button {
+      background: none;
+      border: none;
+      color: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(18px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b241e;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 200;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-row">
+      <div class="brand">
+        <div class="brand-badge">BD</div>
+        <div style="min-width:0">
+          <div class="brand-title">
+            BD FinWire
+            <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+          </div>
+          <div class="brand-sub" id="bstClock">Bangladesh Financial Wire • Dhaka (BST)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn primary" id="refreshBtn" title="Scan Search Engines Now">
+          <span id="refreshIcon">↻</span> Scan
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Toggle Dark Terminal">☾</button>
+        <button class="icon-btn" id="settingsBtn" title="Watchlist & Settings">⚙</button>
+      </div>
+    </div>
+
+    <div class="ticker-wrap">
+      <div class="ticker-label">BD FINANCE</div>
+      <div class="ticker-track" id="tickerTrack">
+        <span class="ticker-item"><span>WIRE</span> Scanning live Bangladesh financial news engines...</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-panel">
+    <div class="search-row">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Live search BD finance (e.g. DSE, Bangladesh Bank, Remittance, NBR)..."
+      />
+      <button class="search-btn" id="searchBtn">Search</button>
+    </div>
+
+    <div class="sync-strip">
+      <div class="sync-left">
+        <span id="syncStatus">Initializing live engine...</span>
+        <span id="countdownLabel"></span>
+      </div>
+      <div class="sync-right">
+        <select id="intervalSelect" class="mini-select" aria-label="Auto-update interval">
+          <option value="120">Auto: 2m</option>
+          <option value="300" selected>Auto: 5m</option>
+          <option value="900">Auto: 15m</option>
+          <option value="1800">Auto: 30m</option>
+          <option value="0">Manual</option>
+        </select>
+        <div class="view-toggle">
+          <button id="viewCardsBtn" class="active">Cards</button>
+          <button id="viewWireBtn">Wire</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs-bar" id="tabsBar"></nav>
+
+  <div class="watchlist-banner" id="watchlistBanner" style="display:none;">
+    <span id="watchlistSummary">Watchlist alerts active</span>
+    <button id="viewWatchlistBtn">View Hits</button>
+  </div>
+
+  <main class="feed-container">
+    <div id="feedRoot"></div>
+  </main>
+
+  <div class="modal-backdrop" id="articleModal">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <div class="badges" id="modalBadges"></div>
+        <button class="close-btn" id="closeArticleModal">✕</button>
+      </div>
+      <div class="card-time" id="modalMeta"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-body" id="modalBody"></p>
+
+      <div class="modal-actions">
+        <a class="action-btn primary" id="modalOpenLink" href="#" target="_blank" rel="noopener noreferrer">Read Full Article ↗</a>
+        <button class="action-btn" id="modalBookmarkBtn">☆ Save</button>
+        <button class="action-btn" id="modalShareBtn">Share</button>
+      </div>
+
+      <div style="margin-top:10px;">
+        <button class="action-btn" id="modalAiBtn" style="width:100%;">✦ AI Market Impact Brief (Optional Key)</button>
+      </div>
+      <div class="ai-box" id="modalAiBox"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="sheet-head">
+        <div>
+          <h3 style="margin:0; font-size:17px;">Watchlist & App Settings</h3>
+          <div style="font-size:12px; color:var(--text-muted);">Customize alerts, auto-sync & optional AI</div>
+        </div>
+        <button class="close-btn" id="closeSettingsModal">✕</button>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <label style="font-size:13px; font-weight:700; display:block; margin-bottom:6px;">Keyword Watchlist (Highlights matching BD news)</label>
+        <div class="search-row">
+          <input type="text" id="kwInput" class="search-input" placeholder="Add keyword (e.g. BRAC Bank, Gold, IMF)..." />
+          <button class="search-btn" id="addKwBtn">Add</button>
+        </div>
+        <div class="chip-list" id="kwList"></div>
+      </div>
+
+      <div style="margin-bottom:16px; padding-top:12px; border-top:1px solid var(--border);">
+        <label style="font-size:13px; font-weight:700; display:block; margin-bottom:4px;">Optional Gemini API Key (For AI Market Impact)</label>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">
+          Live news auto-updating is 100% free and needs NO key. Paste a Gemini key only if you want on-demand AI market briefs. Stored locally on your device.
+        </div>
+        <div class="search-row">
+          <input type="password" id="apiKeyInput" class="search-input" placeholder="AIza..." />
+          <button class="search-btn" id="saveApiKeyBtn">Save</button>
+        </div>
+      </div>
+
+      <div style="padding-top:12px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; color:var(--text-muted);" id="envInfo">Engine: Live RSS Search</span>
+        <button class="text-btn" id="clearCacheBtn" style="color:var(--red);">Reset Cache</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEYS = {
+      ARTICLES: 'bdfinwire_articles_v2',
+      BOOKMARKS: 'bdfinwire_bookmarks_v2',
+      WATCHLIST: 'bdfinwire_watchlist_v2',
+      THEME: 'bdfinwire_theme_v2',
+      INTERVAL: 'bdfinwire_interval_v2',
+      VIEW: 'bdfinwire_view_v2',
+      GEMINI_KEY: 'bdfinwire_gemini_key_v2',
+      LAST_SYNC: 'bdfinwire_last_sync_v2'
+    };
+
+    const isNativeCapacitor = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+    if (isNativeCapacitor) {
+      document.body.classList.add('native-android');
+    }
+
+    const DEFAULT_FEEDS = [
+      {
+        label: 'Banking & Central Bank',
+        url: 'https://news.google.com/rss/search?q=(%22Bangladesh+Bank%22+OR+%22central+bank%22+OR+banking+OR+loan+OR+NPL+OR+bKash+OR+Nagad+OR+%22interest+rate%22)+Bangladesh+when:7d&hl=en-BD&gl=BD&ceid=BD:en'
+      },
+      {
+        label: 'DSE & Capital Markets',
+        url: 'https://news.google.com/rss/search?q=(%22Dhaka+Stock+Exchange%22+OR+DSE+OR+DSEX+OR+BSEC+OR+%22stock+market%22+OR+IPO+OR+dividend)+Bangladesh+when:7d&hl=en-BD&gl=BD&ceid=BD:en'
+      },
+      {
+        label: 'Macro, Forex & Remittance',
+        url: 'https://news.google.com/rss/search?q=(remittance+OR+inflation+OR+%22forex+reserve%22+OR+Taka+OR+dollar+OR+IMF+OR+%22World+Bank%22+OR+GDP)+Bangladesh+when:7d&hl=en-BD&gl=BD&ceid=BD:en'
+      },
+      {
+        label: 'NBR Tax, Trade & RMG',
+        url: 'https://news.google.com/rss/search?q=(NBR+OR+VAT+OR+tax+OR+customs+OR+RMG+OR+apparel+OR+export+OR+import+OR+energy)+Bangladesh+when:7d&hl=en-BD&gl=BD&ceid=BD:en'
+      },
+      {
+        label: 'BD Business Desks',
+        url: 'https://news.google.com/rss/search?q=(site:thefinancialexpress.com.bd+OR+site:tbsnews.net+OR+site:thedailystar.net/business+OR+site:dhakatribune.com/business)+economy+OR+bank+OR+market+OR+business+when:5d&hl=en-BD&gl=BD&ceid=BD:en'
+      }
+    ];
+
+    const BD_KEYWORDS = [
+      'bangladesh', 'dhaka', 'taka', 'bdt', 'dse', 'dsex', 'cse', 'bsec', 'nbr', 'bb ', 'bangladesh bank',
+      'chattogram', 'chittagong', 'rmg', 'bgmea', 'bkmea', 'bkash', 'nagad', 'upay', 'padma', 'beximco',
+      'grameenphone', 'robi', 'walton', 'brac', 'islami bank', 'city bank', 'sonali', 'janata', 'agrani',
+      'rupali', 'dutch-bangla', 'dbbl', 'ucb', 'ebl', 'mtb', 'ific', 'pubali', 'uttara', 'ab bank',
+      'the financial express', 'the business standard', 'daily star', 'dhaka tribune', 'new age', 'bonik barta'
+    ];
+
+    const FINANCE_KEYWORDS = [
+      'bank', 'economy', 'economic', 'market', 'stock', 'share', 'dse', 'dsex', 'bsec', 'ipo', 'dividend',
+      'bond', 'treasury', 'inflation', 'gdp', 'remittance', 'forex', 'reserve', 'dollar', 'taka', 'bdt',
+      'currency', 'exchange rate', 'loan', 'credit', 'npl', 'default', 'interest', 'monetary', 'policy',
+      'tax', 'vat', 'nbr', 'customs', 'duty', 'tariff', 'budget', 'revenue', 'fiscal', 'imf', 'world bank',
+      'adb', 'export', 'import', 'trade', 'rmg', 'garment', 'apparel', 'port', 'energy', 'lng', 'power',
+      'investment', 'fdi', 'profit', 'earnings', 'revenue', 'merger', 'fintech', 'mfs', 'digital banking',
+      'cyber', 'gold', 'price', 'commodity', 'business', 'corporate', 'industry', 'sme', 'microfinance',
+      'insurance', 'capital', 'fund', 'billion', 'million', 'crore', 'tk '
+    ];
+
+    const EXCLUDE_KEYWORDS = [
+      'cricket', 'bpl ', 'ipl ', 'football', 'fifa', 'movie', 'bollywood', 'cinema', 'actor', 'actress',
+      'horoscope', 'recipe', 'celebrity', 'concert', 'match highlights', 'wicket', 'goal scorer'
+    ];
+
+    const SECTORS = [
+      'All',
+      'Banking & BB',
+      'DSE & Markets',
+      'Macro & Forex',
+      'Tax & Policy',
+      'Trade & RMG',
+      'Corporate',
+      'Watchlist',
+      'Saved'
+    ];
+
+    let state = {
+      articles: [],
+      bookmarks: JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS) || '[]'),
+      watchlist: JSON.parse(localStorage.getItem(STORAGE_KEYS.WATCHLIST) || '["Bangladesh Bank","DSE","Remittance","Inflation","Dollar","NBR"]'),
+      activeSector: 'All',
+      searchQuery: '',
+      intervalSec: parseInt(localStorage.getItem(STORAGE_KEYS.INTERVAL) || '300', 10),
+      secondsLeft: 300,
+      viewMode: localStorage.getItem(STORAGE_KEYS.VIEW) || 'cards',
+      isScanning: false,
+      lastSyncMs: parseInt(localStorage.getItem(STORAGE_KEYS.LAST_SYNC) || '0', 10),
+      currentModalArticle: null
+    };
+
+    let countdownTimer = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    function updateBSTClock() {
+      try {
+        const now = new Date();
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Dhaka',
+          weekday: 'short',
+          day: '2-digit',
+          month: 'short',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(now);
+        document.getElementById('bstClock').textContent = `${fmt} BST • Bangladesh Finance`;
+      } catch (e) {
+        document.getElementById('bstClock').textContent = 'Bangladesh Financial Wire • BST';
+      }
+    }
+
+    function formatRelTime(ts) {
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return 'Just now';
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return `${mins}m ago`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h ago`;
+      const days = Math.floor(hrs / 24);
+      return `${days}d ago`;
+    }
+
+    function cleanHtmlText(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html || '';
+      return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function normalizeTitle(rawTitle, sourceName) {
+      let title = (rawTitle || '').trim();
+      if (sourceName && title.endsWith(' - ' + sourceName)) {
+        title = title.slice(0, -(' - ' + sourceName).length).trim();
+      } else {
+        const idx = title.lastIndexOf(' - ');
+        if (idx > 25 && title.length - idx < 45) {
+          title = title.slice(0, idx).trim();
+        }
+      }
+      return title;
+    }
+
+    function isRelevantBDFinance(title, summary, source) {
+      const blob = `${title} ${summary} ${source}`.toLowerCase();
+      if (EXCLUDE_KEYWORDS.some(k => blob.includes(k))) return false;
+      const hasBD = BD_KEYWORDS.some(k => blob.includes(k));
+      const hasFin = FINANCE_KEYWORDS.some(k => blob.includes(k));
+      return hasBD && hasFin;
+    }
+
+    function classifySector(text) {
+      const s = text.toLowerCase();
+      if (/\b(dse|dsex|cse|bsec|stock|share|ipo|dividend|brokerage|capital market|beximco|equity)\b/.test(s)) return 'DSE & Markets';
+      if (/\b(bangladesh bank|central bank|bank|npl|loan|deposit|bkash|nagad|upay|mfs|credit|interest rate|liquidity|islami bank|padma bank|merger)\b/.test(s)) return 'Banking & BB';
+      if (/\b(nbr|vat|tax|customs|tariff|budget|fiscal|ministry of finance|regulatory|directive|policy)\b/.test(s)) return 'Tax & Policy';
+      if (/\b(rmg|apparel|garment|export|import|trade|port|chattogram|lng|power|energy|supply chain|factory)\b/.test(s)) return 'Trade & RMG';
+      if (/\b(inflation|remittance|forex|reserve|taka|dollar|usd|exchange rate|gdp|imf|world bank|adb|economy|macro)\b/.test(s)) return 'Macro & Forex';
+      return 'Corporate';
+    }
+
+    function classifySentiment(text) {
+      const s = text.toLowerCase();
+      if (/\b(surge|jump|rise|gain|growth|record|boost|rebound|surplus|approve|profit|upgrade|recover|highest|expand|bullish)\b/.test(s)) {
+        return { label: 'Positive', cls: 'badge-bull' };
+      }
+      if (/\b(fall|drop|plunge|slump|crisis|cyber|hack|suspend|default|npl|loss|deficit|shrink|fraud|scam|warn|risk|concern|pressure|hit|downgrade)\b/.test(s)) {
+        return { label: 'Caution', cls: 'badge-risk' };
+      }
+      return { label: 'Policy / Update', cls: 'badge-policy' };
+    }
+
+    function getWatchlistMatches(article) {
+      const blob = `${article.title} ${article.summary} ${article.source}`.toLowerCase();
+      return state.watchlist.filter(kw => kw.trim() && blob.includes(kw.toLowerCase()));
+    }
+
+    async function fetchRssXml(feedUrl) {
+      if (isNativeCapacitor) {
+        const res = await fetch(feedUrl, {
+          headers: { 'Accept': 'application/rss+xml, application/xml, text/xml' }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.text();
+      }
+
+      const proxies = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(feedUrl)}`
+      ];
+      for (const p of proxies) {
+        try {
+          const res = await fetch(p);
+          if (res.ok) {
+            const txt = await res.text();
+            if (txt && txt.includes('<item')) return txt;
+          }
+        } catch (_) {}
+      }
+
+      const r2j = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`);
+      if (r2j.ok) {
+        const data = await r2j.json();
+        if (data.status === 'ok' && Array.isArray(data.items)) {
+          return { jsonItems: data.items };
+        }
+      }
+      throw new Error('Could not reach feed');
+    }
+
+    function parseFeedData(rawData, fallbackSectorLabel) {
+      const results = [];
+
+      if (rawData && rawData.jsonItems) {
+        for (const item of rawData.jsonItems) {
+          const source = item.author || 'BD Financial Wire';
+          const title = normalizeTitle(item.title, source);
+          const summary = cleanHtmlText(item.description || '');
+          const pubMs = Date.parse(item.pubDate) || Date.now();
+          results.push(buildArticleObj(title, summary, item.link, source, pubMs, fallbackSectorLabel));
+        }
+        return results;
+      }
+
+      const parser = new DOMParser();
+      const xml = parser.parseFromString(rawData, 'text/xml');
+      const items = xml.querySelectorAll('item');
+
+      items.forEach(node => {
+        const rawTitle = node.querySelector('title')?.textContent || '';
+        const link = node.querySelector('link')?.textContent || '';
+        const sourceEl = node.querySelector('source');
+        const source = sourceEl?.textContent?.trim() || extractSourceFromTitle(rawTitle) || 'BD Business Desk';
+        const title = normalizeTitle(rawTitle, source);
+        const rawDesc = node.querySelector('description')?.textContent || '';
+        let summary = cleanHtmlText(rawDesc);
+        if (summary.toLowerCase() === title.toLowerCase() || summary.length < 18) {
+          summary = `Live coverage from ${source} on Bangladesh's financial, banking, and economic markets. Tap to read the full report.`;
+        }
+        const pubDateStr = node.querySelector('pubDate')?.textContent || '';
+        const pubMs = Date.parse(pubDateStr) || Date.now();
+        results.push(buildArticleObj(title, summary, link, source, pubMs, fallbackSectorLabel));
+      });
+
+      return results;
+    }
+
+    function extractSourceFromTitle(rawTitle) {
+      const idx = rawTitle.lastIndexOf(' - ');
+      if (idx > 20) return rawTitle.slice(idx + 3).trim();
+      return '';
+    }
+
+    function buildArticleObj(title, summary, link, source, pubMs, fallbackSectorLabel) {
+      const combined = `${title} ${summary}`;
+      const sector = classifySector(combined);
+      const sentiment = classifySentiment(combined);
+      const id = 'art_' + btoa(unescape(encodeURIComponent((title.slice(0, 60) + source).toLowerCase()))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 24);
+      return {
+        id,
+        title,
+        summary,
+        link,
+        source,
+        pubMs,
+        sector: sector || fallbackSectorLabel,
+        sentiment
+      };
+    }
+
+    async function scanLiveNews(customQuery = '', silent = false) {
+      if (state.isScanning) return;
+      state.isScanning = true;
+      setScanningUI(true);
+
+      try {
+        const feedsToScan = customQuery
+          ? [{
+              label: 'Search',
+              url: `https://news.google.com/rss/search?q=${encodeURIComponent(customQuery + ' Bangladesh (bank OR finance OR economy OR market OR stock OR business)')}&hl=en-BD&gl=BD&ceid=BD:en`
+            }]
+          : DEFAULT_FEEDS;
+
+        const settled = await Promise.allSettled(
+          feedsToScan.map(async f => {
+            const raw = await fetchRssXml(f.url);
+            return parseFeedData(raw, f.label);
+          })
+        );
+
+        const fresh = [];
+        let okCount = 0;
+        for (const r of settled) {
+          if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+            okCount++;
+            fresh.push(...r.value);
+          }
+        }
+
+        if (fresh.length > 0) {
+          const filtered = fresh.filter(a => a.title && a.link && (customQuery ? true : isRelevantBDFinance(a.title, a.summary, a.source)));
+
+          const map = new Map();
+          const combinedList = customQuery ? filtered : [...filtered, ...state.articles];
+
+          for (const art of combinedList) {
+            const key = art.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 48);
+            if (!map.has(key) || art.pubMs > map.get(key).pubMs) {
+              map.set(key, art);
+            }
+          }
+
+          const merged = Array.from(map.values())
+            .sort((a, b) => b.pubMs - a.pubMs)
+            .slice(0, 140);
+
+          if (!customQuery) {
+            state.articles = merged;
+            state.lastSyncMs = Date.now();
+            localStorage.setItem(STORAGE_KEYS.ARTICLES, JSON.stringify(merged));
+            localStorage.setItem(STORAGE_KEYS.LAST_SYNC, String(state.lastSyncMs));
+          } else {
+            const allMap = new Map();
+            for (const art of [...merged, ...state.articles]) {
+              const key = art.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 48);
+              if (!allMap.has(key)) allMap.set(key, art);
+            }
+            state.articles = Array.from(allMap.values()).sort((a, b) => b.pubMs - a.pubMs).slice(0, 160);
+          }
+
+          if (!silent) {
+            showToast(customQuery ? `Found ${filtered.length} live results for "${customQuery}"` : `Synced ${filtered.length} live BD financial headlines`);
+          }
+        } else if (okCount === 0 && !silent) {
+          showToast('Offline or slow network — showing cached BD financial news');
+        }
+      } catch (err) {
+        if (!silent) showToast('Network error — showing latest cached stories');
+      } finally {
+        state.isScanning = false;
+        setScanningUI(false);
+        resetCountdown();
+        renderAll();
+      }
+    }
+
+    function setScanningUI(scanning) {
+      const icon = document.getElementById('refreshIcon');
+      const status = document.getElementById('syncStatus');
+      if (scanning) {
+        icon.classList.add('spin');
+        status.textContent = 'Scanning live BD search engines...';
+      } else {
+        icon.classList.remove('spin');
+        const syncedStr = state.lastSyncMs
+          ? new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date(state.lastSyncMs))
+          : 'Not synced';
+        status.textContent = `Updated ${syncedStr} BST • ${state.articles.length} stories`;
+      }
+    }
+
+    function resetCountdown() {
+      clearInterval(countdownTimer);
+      const label = document.getElementById('countdownLabel');
+      if (!state.intervalSec || state.intervalSec <= 0) {
+        label.textContent = '• Auto-update paused';
+        return;
+      }
+      state.secondsLeft = state.intervalSec;
+      updateCountdownText();
+      countdownTimer = setInterval(() => {
+        state.secondsLeft--;
+        if (state.secondsLeft <= 0) {
+          scanLiveNews('', true);
+          state.secondsLeft = state.intervalSec;
+        }
+        updateCountdownText();
+      }, 1000);
+    }
+
+    function updateCountdownText() {
+      const m = Math.floor(state.secondsLeft / 60);
+      const s = String(state.secondsLeft % 60).padStart(2, '0');
+      document.getElementById('countdownLabel').textContent = `• Next scan ${m}:${s}`;
+    }
+
+    function getFilteredArticles() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.articles.filter(a => {
+        if (state.activeSector === 'Saved' && !state.bookmarks.includes(a.id)) return false;
+        if (state.activeSector === 'Watchlist' && getWatchlistMatches(a).length === 0) return false;
+        if (!['All', 'Saved', 'Watchlist'].includes(state.activeSector) && a.sector !== state.activeSector) return false;
+        if (q) {
+          const hay = `${a.title} ${a.summary} ${a.source} ${a.sector}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTabs() {
+      const bar = document.getElementById('tabsBar');
+      bar.innerHTML = '';
+      for (const sec of SECTORS) {
+        let count = 0;
+        if (sec === 'All') count = state.articles.length;
+        else if (sec === 'Saved') count = state.articles.filter(a => state.bookmarks.includes(a.id)).length;
+        else if (sec === 'Watchlist') count = state.articles.filter(a => getWatchlistMatches(a).length > 0).length;
+        else count = state.articles.filter(a => a.sector === sec).length;
+
+        const btn = document.createElement('button');
+        btn.className = 'tab-chip' + (state.activeSector === sec ? ' active' : '');
+        btn.innerHTML = `${sec} <span class="tab-count">${count}</span>`;
+        btn.onclick = () => {
+          state.activeSector = sec;
+          renderAll();
+        };
+        bar.appendChild(btn);
+      }
+
+      const watchCount = state.articles.filter(a => getWatchlistMatches(a).length > 0).length;
+      const banner = document.getElementById('watchlistBanner');
+      if (watchCount > 0 && state.activeSector !== 'Watchlist') {
+        banner.style.display = 'flex';
+        document.getElementById('watchlistSummary').textContent = `${watchCount} live stories match your Watchlist keywords`;
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    function renderTicker() {
+      const track = document.getElementById('tickerTrack');
+      const top = state.articles.slice(0, 10);
+      if (top.length === 0) return;
+      const itemsHtml = top.map(a =>
+        `<span class="ticker-item" data-id="${a.id}"><span>[${a.sector.toUpperCase()}]</span>${escapeHtml(a.title)} (${escapeHtml(a.source)})</span>`
+      ).join('');
+      track.innerHTML = itemsHtml + itemsHtml;
+      track.querySelectorAll('.ticker-item').forEach(el => {
+        el.onclick = () => {
+          const found = state.articles.find(x => x.id === el.dataset.id);
+          if (found) openArticleModal(found);
+        };
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderFeed() {
+      const root = document.getElementById('feedRoot');
+      const list = getFilteredArticles();
+
+      if (list.length === 0) {
+        root.innerHTML = `
+          <div class="status-box">
+            <div style="font-size:24px; margin-bottom:8px;">📡</div>
+            <div style="font-weight:700; color:var(--text); margin-bottom:4px;">
+              ${state.isScanning ? 'Scanning Bangladesh Financial News...' : 'No matching stories in this view'}
+            </div>
+            <div style="font-size:13px; margin-bottom:14px;">
+              ${state.searchQuery ? 'Tap Search to query live search engines for "' + escapeHtml(state.searchQuery) + '".' : 'Tap Scan in the top bar to fetch the latest headlines.'}
+            </div>
+            <button class="search-btn" style="padding:10px 18px;" onclick="scanLiveNews(document.getElementById('searchInput').value.trim())">
+              ↻ Scan Live Web Now
+            </button>
+          </div>`;
+        return;
+      }
+
+      if (state.viewMode === 'wire') {
+        const wrap = document.createElement('div');
+        wrap.className = 'feed-wire';
+        list.forEach(a => {
+          const hits = getWatchlistMatches(a);
+          const row = document.createElement('div');
+          row.className = 'wire-row' + (hits.length ? ' watchlist-hit' : '');
+          row.innerHTML = `
+            <div class="wire-top">
+              <span><strong>${escapeHtml(a.sector)}</strong> • ${escapeHtml(a.source)}${hits.length ? ' • ★ ' + escapeHtml(hits[0]) : ''}</span>
+              <span>${formatRelTime(a.pubMs)}</span>
+            </div>
+            <div class="wire-title">${escapeHtml(a.title)}</div>
+          `;
+          row.onclick = () => openArticleModal(a);
+          wrap.appendChild(row);
+        });
+        root.innerHTML = '';
+        root.appendChild(wrap);
+        return;
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'feed-grid';
+      list.forEach(a => {
+        const hits = getWatchlistMatches(a);
+        const saved = state.bookmarks.includes(a.id);
+        const card = document.createElement('article');
+        card.className = 'news-card' + (hits.length ? ' watchlist-hit' : '');
+        card.innerHTML = `
+          <div class="card-meta">
+            <div class="badges">
+              <span class="badge badge-sector">${escapeHtml(a.sector)}</span>
+              <span class="badge ${a.sentiment.cls}">${escapeHtml(a.sentiment.label)}</span>
+              ${hits.length ? `<span class="badge badge-watch">★ ${escapeHtml(hits[0])}</span>` : ''}
+            </div>
+            <span class="card-time">${formatRelTime(a.pubMs)}</span>
+          </div>
+          <h3 class="card-title">${escapeHtml(a.title)}</h3>
+          <p class="card-summary">${escapeHtml(a.summary)}</p>
+          <div class="card-footer">
+            <span class="source-name">${escapeHtml(a.source)}</span>
+            <div class="card-btns">
+              <button class="text-btn save-inline">${saved ? '★ Saved' : '☆ Save'}</button>
+              <span style="color:var(--accent); font-weight:700;">Read →</span>
+            </div>
+          </div>
+        `;
+        card.querySelector('.save-inline').onclick = (e) => {
+          e.stopPropagation();
+          toggleBookmark(a.id);
+        };
+        card.onclick = () => openArticleModal(a);
+        grid.appendChild(card);
+      });
+      root.innerHTML = '';
+      root.appendChild(grid);
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderTicker();
+      renderFeed();
+    }
+
+    function toggleBookmark(id) {
+      const idx = state.bookmarks.indexOf(id);
+      if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast('Removed from Saved');
+      } else {
+        state.bookmarks.push(id);
+        showToast('Saved for later');
+      }
+      localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(state.bookmarks));
+      renderAll();
+      if (state.currentModalArticle && state.currentModalArticle.id === id) {
+        document.getElementById('modalBookmarkBtn').textContent = state.bookmarks.includes(id) ? '★ Saved' : '☆ Save';
+      }
+    }
+
+    function openArticleModal(art) {
+      state.currentModalArticle = art;
+      const hits = getWatchlistMatches(art);
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="badge badge-sector">${escapeHtml(art.sector)}</span>
+        <span class="badge ${art.sentiment.cls}">${escapeHtml(art.sentiment.label)}</span>
+        ${hits.map(h => `<span class="badge badge-watch">★ ${escapeHtml(h)}</span>`).join('')}
+      `;
+      const bstTime = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Dhaka',
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', hour12: true
+      }).format(new Date(art.pubMs));
+      document.getElementById('modalMeta').textContent = `${art.source} • ${bstTime} BST`;
+      document.getElementById('modalTitle').textContent = art.title;
+      document.getElementById('modalBody').textContent = art.summary;
+      document.getElementById('modalOpenLink').href = art.link;
+      document.getElementById('modalBookmarkBtn').textContent = state.bookmarks.includes(art.id) ? '★ Saved' : '☆ Save';
+
+      const aiBox = document.getElementById('modalAiBox');
+      aiBox.style.display = 'none';
+      aiBox.innerHTML = '';
+
+      document.getElementById('articleModal').classList.add('open');
+    }
+
+    function closeModals() {
+      document.getElementById('articleModal').classList.remove('open');
+      document.getElementById('settingsModal').classList.remove('open');
+      state.currentModalArticle = null;
+    }
+
+    async function runAiMarketBrief() {
+      const art = state.currentModalArticle;
+      if (!art) return;
+      const key = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '';
+      const aiBox = document.getElementById('modalAiBox');
+      aiBox.style.display = 'block';
+
+      if (!key) {
+        aiBox.innerHTML = '<strong>No Gemini API key set.</strong> Open ⚙ Settings (top right) and paste a free Gemini API key to enable AI Market Impact briefs.';
+        return;
+      }
+
+      aiBox.textContent = 'Analyzing Bangladesh market impact...';
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: `As a Bangladesh financial analyst, give a crisp 3-bullet market impact brief (Banking/DSE/Macro impact) in plain English for this headline:\nTitle: ${art.title}\nSource: ${art.source}\nSummary: ${art.summary}`
+              }]
+            }]
+          })
+        });
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (text) {
+          aiBox.innerHTML = escapeHtml(text).replace(/\n/g, '<br>');
+        } else {
+          aiBox.textContent = 'Could not generate brief. Check your Gemini API key in Settings.';
+        }
+      } catch (e) {
+        aiBox.textContent = 'Network error contacting Gemini API.';
+      }
+    }
+
+    function renderKeywords() {
+      const box = document.getElementById('kwList');
+      box.innerHTML = '';
+      state.watchlist.forEach((kw, i) => {
+        const span = document.createElement('span');
+        span.className = 'kw-chip';
+        span.innerHTML = `${escapeHtml(kw)} <button aria-label="Remove">×</button>`;
+        span.querySelector('button').onclick = () => {
+          state.watchlist.splice(i, 1);
+          localStorage.setItem(STORAGE_KEYS.WATCHLIST, JSON.stringify(state.watchlist));
+          renderKeywords();
+          renderAll();
+        };
+        box.appendChild(span);
+      });
+    }
+
+    document.getElementById('refreshBtn').onclick = () => scanLiveNews(state.searchQuery.trim(), false);
+
+    document.getElementById('searchBtn').onclick = () => {
+      const q = document.getElementById('searchInput').value.trim();
+      state.searchQuery = q;
+      state.activeSector = 'All';
+      if (q) {
+        scanLiveNews(q, false);
+      } else {
+        renderAll();
+      }
+    };
+
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('searchBtn').click();
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderFeed();
+    });
+
+    document.getElementById('intervalSelect').onchange = (e) => {
+      state.intervalSec = parseInt(e.target.value, 10);
+      localStorage.setItem(STORAGE_KEYS.INTERVAL, String(state.intervalSec));
+      resetCountdown();
+      showToast(state.intervalSec ? `Auto-update set to every ${state.intervalSec / 60} min` : 'Auto-update paused');
+    };
+
+    document.getElementById('viewCardsBtn').onclick = () => {
+      state.viewMode = 'cards';
+      localStorage.setItem(STORAGE_KEYS.VIEW, 'cards');
+      document.getElementById('viewCardsBtn').classList.add('active');
+      document.getElementById('viewWireBtn').classList.remove('active');
+      renderFeed();
+    };
+    document.getElementById('viewWireBtn').onclick = () => {
+      state.viewMode = 'wire';
+      localStorage.setItem(STORAGE_KEYS.VIEW, 'wire');
+      document.getElementById('viewWireBtn').classList.add('active');
+      document.getElementById('viewCardsBtn').classList.remove('active');
+      renderFeed();
+    };
+
+    document.getElementById('themeBtn').onclick = () => {
+      const dark = document.body.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, dark ? 'dark' : 'light');
+      document.getElementById('themeBtn').textContent = dark ? '☀' : '☾';
+    };
+
+    document.getElementById('viewWatchlistBtn').onclick = () => {
+      state.activeSector = 'Watchlist';
+      renderAll();
+    };
+
+    document.getElementById('settingsBtn').onclick = () => {
+      renderKeywords();
+      document.getElementById('apiKeyInput').value = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '';
+      document.getElementById('envInfo').textContent = isNativeCapacitor
+        ? 'Mode: Native Android App (Direct HTTP)'
+        : 'Mode: Web Browser Preview';
+      document.getElementById('settingsModal').classList.add('open');
+    };
+
+    document.getElementById('addKwBtn').onclick = () => {
+      const inp = document.getElementById('kwInput');
+      const val = inp.value.trim();
+      if (val && !state.watchlist.some(k => k.toLowerCase() === val.toLowerCase())) {
+        state.watchlist.push(val);
+        localStorage.setItem(STORAGE_KEYS.WATCHLIST, JSON.stringify(state.watchlist));
+        inp.value = '';
+        renderKeywords();
+        renderAll();
+      }
+    };
+
+    document.getElementById('saveApiKeyBtn').onclick = () => {
+      const key = document.getElementById('apiKeyInput').value.trim();
+      localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, key);
+      showToast(key ? 'Gemini API key saved locally' : 'Gemini API key cleared');
+    };
+
+    document.getElementById('clearCacheBtn').onclick = () => {
+      localStorage.removeItem(STORAGE_KEYS.ARTICLES);
+      state.articles = [];
+      closeModals();
+      scanLiveNews('', false);
+    };
+
+    document.getElementById('closeArticleModal').onclick = closeModals;
+    document.getElementById('closeSettingsModal').onclick = closeModals;
+    document.getElementById('articleModal').onclick = (e) => { if (e.target.id === 'articleModal') closeModals(); };
+    document.getElementById('settingsModal').onclick = (e) => { if (e.target.id === 'settingsModal') closeModals(); };
+
+    document.getElementById('modalBookmarkBtn').onclick = () => {
+      if (state.currentModalArticle) toggleBookmark(state.currentModalArticle.id);
+    };
+    document.getElementById('modalShareBtn').onclick = async () => {
+      const art = state.currentModalArticle;
+      if (!art) return;
+      if (navigator.share) {
+        try { await navigator.share({ title: art.title, text: art.title, url: art.link }); } catch (_) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(`${art.title} - ${art.link}`);
+          showToast('Link copied to clipboard');
+        } catch (_) {
+          showToast('Tap Read Full Article to open link');
+        }
+      }
+    };
+    document.getElementById('modalAiBtn').onclick = runAiMarketBrief;
+
+    // Auto-Refresh when returning to the Android app from background
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        const elapsed = Date.now() - state.lastSyncMs;
+        if (elapsed > 60000) {
+          scanLiveNews('', true);
+        }
+      }
+    });
+
+    (function init() {
+      if (localStorage.getItem(STORAGE_KEYS.THEME) === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeBtn').textContent = '☀';
+      }
+      document.getElementById('intervalSelect').value = String(state.intervalSec);
+      if (state.viewMode === 'wire') {
+        document.getElementById('viewWireBtn').classList.add('active');
+        document.getElementById('viewCardsBtn').classList.remove('active');
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.ARTICLES) || '[]');
+        if (Array.isArray(cached) && cached.length > 0) {
+          state.articles = cached;
+        }
+      } catch (_) {}
+
+      updateBSTClock();
+      setInterval(updateBSTClock, 30000);
+      renderAll();
+
+      scanLiveNews('', state.articles.length > 0);
+    })();
+  </script>
+</body>
+</html>

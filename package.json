@@ -1,0 +1,14 @@
+{
+  "name": "bd-finwire-android",
+  "version": "1.0.0",
+  "description": "BD FinWire \u2014 Auto-Searching & Auto-Updating Bangladesh Financial News Android App",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  }
+}

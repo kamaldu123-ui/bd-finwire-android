@@ -1,0 +1,15 @@
+{
+  "appId": "com.bdfinwire.news",
+  "appName": "BD FinWire",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
